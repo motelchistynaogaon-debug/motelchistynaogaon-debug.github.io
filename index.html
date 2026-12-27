@@ -1,75 +1,529 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MOTEL CHISTY | Naogaon</title>
-<meta name="description" content="MOTEL CHISTY, Naogaon — comfortable stay and room booking.">
-<style>
-:root{--gold:#c9a45c;--bg:#111;--panel:#1b1b1b;--muted:#c9c2b5}
-*{box-sizing:border-box}body{margin:0;background:#101010;color:#f7f3ea;font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.6}
-header{background:#171717;border-bottom:1px solid #493b22;position:sticky;top:0;z-index:5}
-nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:22px;font-weight:800;color:var(--gold);letter-spacing:2px}.brand small{display:block;font-size:10px;color:#ddd;letter-spacing:3px}
-button,.btn{background:var(--gold);color:#17120a;border:0;border-radius:7px;padding:11px 17px;font-weight:700;cursor:pointer;text-decoration:none}
-select, input, textarea{width:100%;padding:12px;border-radius:7px;border:1px solid #5b503d;background:#111;color:white;font:inherit}
-.hero{min-height:420px;display:grid;place-items:center;text-align:center;padding:65px 20px;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.5)),url('motel-photo-10.jpeg') center/cover}
-.hero h1{font-size:clamp(34px,6vw,62px);color:var(--gold);margin:0}.hero p{font-size:18px;max-width:650px;margin:12px auto 24px}
-.wrap{max-width:1100px;margin:auto;padding:48px 20px}.section-title{text-align:center;color:var(--gold);font-size:30px;margin:0 0 8px}.sub{text-align:center;color:var(--muted);margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{background:var(--panel);border:1px solid #403722;border-radius:12px;overflow:hidden}.card img{width:100%;height:175px;object-fit:cover;display:block}.card div{padding:15px}.card h3{margin:0;color:var(--gold)}
-.photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.photo-gallery img{width:100%;height:230px;object-fit:cover;border-radius:12px;border:1px solid #493b22;display:block}.booking{max-width:760px;margin:auto;background:var(--panel);padding:24px;border:1px solid #59492c;border-radius:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;margin:0 0 6px;color:#e6d3aa}.field.full{grid-column:1/-1}
-footer{text-align:center;padding:30px 20px;background:#080808;color:#b9ad96;border-top:1px solid #493b22}
-@media(max-width:600px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{min-height:360px}nav{padding:10px 14px}}
-</style></head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOTEL CHISTY — Royal Command Center</title>
+  <style>
+    :root {
+      --bg: #080b14;
+      --panel: rgba(18, 24, 42, 0.92);
+      --panel-2: #18213a;
+      --border: rgba(245, 185, 66, 0.24);
+      --text: #f3f6ff;
+      --muted: #9aaac9;
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --green: #10b981;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+    body { margin: 0; background: radial-gradient(circle at top right, #1b223c, var(--bg) 55%); color: var(--text); display: flex; min-height: 100vh; }
+
+    aside {
+      width: 255px; background: #0c101d; border-right: 1px solid var(--border);
+      padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .mc-logo {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #15aabf, #0b7285 75%);
+      border: 2px solid var(--gold); color: #fff; font-family: Georgia, serif;
+      font-style: italic; font-weight: 800; font-size: 19px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 15.5px; color: var(--gold); letter-spacing: .5px; }
+    .brand small { color: var(--muted); font-size: 11px; display: block; }
+    .admin-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 12px; margin: 4px 0;
+    }
+    .admin-box strong { color: var(--gold); display: block; }
+    .admin-box span { color: var(--muted); font-size: 10.5px; word-break: break-all; }
+    .nav-btn {
+      width: 100%; text-align: left; background: transparent; color: var(--muted);
+      border: 0; padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 13.5px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-btn.active, .nav-btn:hover { background: var(--gold-soft); color: var(--gold); font-weight: 700; border: 1px solid var(--border); }
+
+    main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    header {
+      background: rgba(12, 16, 29, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill { background: rgba(16,185,129,.16); color: #34d399; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button.btn {
+      background: var(--gold); color: #111; border: 0; padding: 8px 12px;
+      border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 12.5px;
+    }
+    button.btn.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+    button.btn.danger { background: #991b1b; color: #fff; }
+
+    .content { padding: 18px; display: grid; gap: 16px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--border); border-top: 2px solid var(--gold);
+      border-radius: 14px; padding: 14px;
+    }
+    .kpi span { color: var(--muted); font-size: 12px; }
+    .kpi strong { display: block; font-size: 22px; margin-top: 6px; }
+
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 12px;
+    }
+    .chip.active { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); font-weight: 700; }
+    input, select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 10px; border-radius: 9px; font-size: 13px;
+    }
+
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 11px; }
+    .room {
+      background: var(--panel-2); border: 1px solid var(--border); border-top: 3px solid var(--green);
+      border-radius: 12px; padding: 11px; cursor: pointer; transition: transform .12s ease;
+    }
+    .room:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .room.occupied { border-top-color: var(--orange); }
+    .room.booked { border-top-color: var(--red); }
+    .room.maintenance { border-top-color: var(--purple); }
+    .room-top { display: flex; justify-content: space-between; align-items: center; }
+    .room-no { font-size: 17px; font-weight: 800; }
+    .tag { font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.08); text-transform: uppercase; }
+    .guest { font-size: 12.5px; font-weight: 700; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; }
+    .edit-btn { background: var(--gold); color: #111; border: 0; border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    /* Salary Cards (Mobile + Desktop friendly) */
+    .salary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+    .s-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: grid; gap: 4px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+    .net-line { display: flex; justify-content: space-between; align-items: center; background: var(--bg); padding: 8px 11px; border-radius: 8px; font-size: 13px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.74);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #101627; border: 1px solid var(--gold); border-radius: 14px; padding: 18px; width: min(520px, 100%); }
+    .modal-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: var(--green); color: #052015;
+      padding: 10px 14px; border-radius: 9px; font-weight: 700; font-size: 13px; display: none; z-index: 1200;
+    }
+    .hidden { display: none !important; }
+
+    #billArea { display: none; }
+    @media print {
+      aside, header, .content, .modal-backdrop, .toast { display: none !important; }
+      #billArea { display: block !important; background: #fff; color: #111; padding: 28px; }
+      .b-box { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+      .b-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+    }
+  </style>
+</head>
 <body>
-<header><nav><div class="brand">MOTEL CHISTY<small>COMFORT • CARE • HOSPITALITY</small></div><button onclick="toggleLang()" id="langBtn">English</button></nav></header>
-<section class="hero"><div><h1>MOTEL CHISTY</h1><p id="heroText">নওগাঁয় আপনার আরামদায়ক থাকার ঠিকানা। আপনার ভ্রমণকে আরামদায়ক করতে আমরা আছি পাশে।</p><a class="btn" href="#booking" id="bookBtn">রুম বুকিং করুন</a></div></section>
-<section class="wrap"><h2 class="section-title" id="roomsTitle">আমাদের রুমসমূহ</h2><p class="sub" id="roomsSub">আপনার প্রয়োজন অনুযায়ী রুম বেছে নিন</p>
-<div class="grid">
-<div class="card"><img src="motel-photo-01.jpeg"><div><h3>Standard Room</h3><p id="standardDesc">আরামদায়ক থাকার ব্যবস্থা</p></div></div>
-<div class="card"><img src="https://motelchistynaogaon-debug.github.io/motel-photo-10.jpeg"><div><h3>Deluxe Room</h3><p id="deluxeDesc">আরও বেশি স্বাচ্ছন্দ্য</p></div></div>
-<div class="card"><img src="/motel-photo-11.jpeg"><div><h3>Premium Suite</h3><p id="premiumDesc">প্রিমিয়াম অভিজ্ঞতা</p></div></div>
-<div class="card"><img src="motel-photo-12.jpeg"><div><h3>Family Room</h3><p id="familyDesc">পরিবারের জন্য উপযোগী</p></div></div>
-</div><p class="sub" style="margin-top:18px" id="priceNote">রুমের ভাড়া জানতে সরাসরি যোগাযোগ করুন।</p></section>
+  <aside>
+    <div class="brand">
+      <div class="mc-logo">MC</div>
+      <div>
+        <h1>MOTEL CHISTY</h1>
+        <small>Royal Command Center</small>
+      </div>
+    </div>
+    <div class="admin-box">
+      <strong>Admin · Naogaon</strong>
+      <span>motelshistynaogaon@gmail.com</span>
+    </div>
+    <button class="nav-btn active" id="tabRoomsBtn" onclick="switchTab('rooms')">Rooms (22)</button>
+    <button class="nav-btn" id="tabSalaryBtn" onclick="switchTab('salary')">Salary Sheet</button>
+    <button class="nav-btn" onclick="openSyncModal()">Sheet Sync</button>
+    <button class="nav-btn" onclick="backupJSON()">Backup JSON</button>
+    <button class="nav-btn" onclick="jsonInput.click()">Restore JSON</button>
+    <input type="file" id="jsonInput" accept="application/json,.json" class="hidden" onchange="restoreJSON(event)" />
+  </aside>
 
-<section class="wrap" id="gallery">
-  <h2 class="section-title" id="galleryTitle">MOTEL CHISTY ফটো গ্যালারি</h2>
-  <p class="sub" id="gallerySub">আমাদের রুম, লবি ও অন্যান্য সুবিধার কিছু ছবি</p>
-  <div class="photo-gallery"><img src="motel-photo-01.jpeg" alt="MOTEL CHISTY guest room" loading="lazy">
-<img src="motel-photo-02.jpeg" alt="MOTEL CHISTY corridor" loading="lazy">
-<img src="motel-photo-03.jpeg" alt="MOTEL CHISTY staircase" loading="lazy">
-<img src="motel-photo-04.jpeg" alt="MOTEL CHISTY lounge" loading="lazy">
-<img src="motel-photo-05.jpeg" alt="MOTEL CHISTY sitting area" loading="lazy">
-<img src="motel-photo-06.jpeg" alt="MOTEL CHISTY lounge seating" loading="lazy">
-<img src="motel-photo-07.jpeg" alt="MOTEL CHISTY reception" loading="lazy">
-<img src="motel-photo-08.jpeg" alt="MOTEL CHISTY fish pond" loading="lazy">
-<img src="motel-photo-09.jpeg" alt="MOTEL CHISTY entrance hall" loading="lazy">
-<img src="motel-photo-10.jpeg" alt="MOTEL CHISTY guest room" loading="lazy">
-<img src="motel-photo-11.jpeg" alt="MOTEL CHISTY guest room" loading="lazy">
-<img src="motel-photo-12.jpeg" alt="MOTEL CHISTY guest room" loading="lazy">EL CHISTY guest room" loading="lazy">
+  <main>
+    <header>
+      <div class="header-left">
+        <span class="pill" id="syncBadge">Local Ready</span>
+        <strong id="clock" style="font-size:13px; color:var(--muted);"></strong>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="openRoomModal()">+ Check-in / Edit</button>
+        <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+        <button class="btn danger" onclick="resetActive()">Reset</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="kpis" id="kpiRow"></section>
+
+      <!-- Rooms Section -->
+      <section class="card" id="roomsSection">
+        <div class="toolbar">
+          <div class="chips" id="chips">
+            <button class="chip active" data-f="all" onclick="setFilter('all')">All (22)</button>
+            <button class="chip" data-f="available" onclick="setFilter('available')">Available</button>
+            <button class="chip" data-f="occupied" onclick="setFilter('occupied')">Occupied</button>
+            <button class="chip" data-f="booked" onclick="setFilter('booked')">Booked</button>
+            <button class="chip" data-f="maintenance" onclick="setFilter('maintenance')">Maintenance</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="floorFilter" onchange="render()">
+              <option value="all">All Floors</option>
+              <option value="2">Floor 2</option>
+              <option value="3">Floor 3</option>
+            </select>
+            <input id="searchInput" placeholder="Search room / guest..." oninput="render()" style="width:190px;" />
+          </div>
+        </div>
+        <div class="rooms-grid" id="roomsGrid"></div>
+      </section>
+
+      <!-- Salary Section -->
+      <section class="card hidden" id="salarySection">
+        <div class="toolbar">
+          <strong style="color:var(--gold); font-size:15px;">Staff Salary & Advance Comment</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="month" id="salaryMonth" value="2026-12" />
+            <button class="btn" onclick="addStaff()">+ Add Staff</button>
+          </div>
+        </div>
+        <div class="salary-grid" id="salaryGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Room Modal -->
+  <div class="modal-backdrop" id="roomModal" onclick="if(event.target===this) closeRoomModal()">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin:0 0 6px; color:var(--gold);">Room Edit</h3>
+      <form id="roomForm" onsubmit="saveRoom(event)">
+        <div class="grid-2">
+          <label>Room No. <select id="mRoom" onchange="fillRoomModal(Number(this.value))"></select></label>
+          <label>Status
+            <select id="mStatus">
+              <option value="available">Available</option>
+              <option value="occupied">Occupied</option>
+              <option value="booked">Booked</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>Category
+            <select id="mType">
+              <option value="AC Double">AC Double</option>
+              <option value="AC Single">AC Single</option>
+              <option value="Non-AC Double">Non-AC Double</option>
+              <option value="Non-AC Single">Non-AC Single</option>
+              <option value="Mini-Single">Mini-Single</option>
+            </select>
+          </label>
+          <label>Rate (BDT) <input id="mRate" type="number" min="0" required /></label>
+        </div>
+        <label>Guest Name <input id="mGuest" placeholder="Guest name" /></label>
+        <div class="grid-2">
+          <label>Mobile <input id="mPhone" placeholder="017xxxxxxxx" /></label>
+          <label>NID <input id="mNid" placeholder="NID number" /></label>
+        </div>
+        <label>Advance (BDT) <input id="mAdvance" type="number" min="0" /></label>
+        <div class="modal-actions">
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn ghost" onclick="printBill()">Print Bill</button>
+            <button type="button" class="btn danger" onclick="checkoutRoom()">Check-out</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn ghost" onclick="closeRoomModal()">Cancel</button>
+            <button type="submit" class="btn">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
   </div>
-</section>
 
-<section class="wrap" id="booking"><h2 class="section-title" id="bookingTitle">অনলাইন বুকিং</h2><p class="sub" id="bookingSub">তথ্য পূরণ করে WhatsApp-এ বুকিং অনুরোধ পাঠান</p>
-<form class="booking" id="bookingForm"><div class="formgrid">
-<div class="field"><label id="nameLabel">আপনার নাম *</label><input id="name" required></div>
-<div class="field"><label id="phoneLabel">মোবাইল নম্বর *</label><input id="phone" required type="tel"></div>
-<div class="field"><label id="inLabel">চেক-ইন তারিখ *</label><input id="checkin" required type="date"></div>
-<div class="field"><label id="outLabel">চেক-আউট তারিখ *</label><input id="checkout" required type="date"></div>
-<div class="field"><label id="roomLabel">রুমের ধরন</label><select id="room"><option>Standard Room</option><option selected>Deluxe Room</option><option>Premium Suite</option><option>Family Room</option></select></div>
-<div class="field"><label id="roomNoLabel">রুম নম্বর নির্বাচন করুন *</label><select id="roomNo" required><option value="">রুম নম্বর বাছাই করুন</option><option>201</option><option>202</option><option>203</option><option>204</option><option>205</option><option>206</option><option>207</option><option>301</option><option>302</option><option>303</option><option>304</option><option>305</option><option>306</option><option>307</option><option>308</option><option>309</option><option>310</option><option>311</option><option>312</option><option>313</option><option>314</option><option>315</option></select></div>\n<div class="field"><label id="countLabel">রুম সংখ্যা</label><select id="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
-<div class="field"><label id="guestLabel">অতিথি সংখ্যা</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div>
-<div class="field"><label id="payLabel">পেমেন্ট পদ্ধতি</label><select id="payment"><option>Pay at motel</option><option>Advance payment</option><option>Contact me</option></select></div>
-<div class="field full"><label id="requestLabel">অতিরিক্ত অনুরোধ</label><textarea id="requests" rows="3"></textarea></div>
-<div class="field full"><button type="submit" id="submitBtn">WhatsApp-এ বুকিং পাঠান</button></div>
-</div></form></section>
-<section class="wrap"><h2 class="section-title" id="contactTitle">যোগাযোগ</h2><p class="sub">MOTEL CHISTY • Naogaon, Bangladesh</p><p style="text-align:center">WhatsApp: +8801720544445</p></section>
-<footer>© MOTEL CHISTY • Naogaon, Bangladesh</footer>
-<script>
-let english=false;
-function toggleLang(){english=!english;document.getElementById('langBtn').textContent=english?'বাংলা':'English';
-const t={galleryTitle:['MOTEL CHISTY ফটো গ্যালারি','MOTEL CHISTY Photo Gallery'],gallerySub:['আমাদের রুম, লবি ও অন্যান্য সুবিধার কিছু ছবি','Photos of our rooms, lobby and facilities'],roomNoLabel:['রুম নম্বর নির্বাচন করুন *','Select Room Number *'],heroText:['নওগাঁয় আপনার আরামদায়ক থাকার ঠিকানা। আপনার ভ্রমণকে আরামদায়ক করতে আমরা আছি পাশে।','Your comfortable stay in Naogaon. We are here to make your visit pleasant.'],bookBtn:['রুম বুকিং করুন','Book a Room'],roomsTitle:['আমাদের রুমসমূহ','Our Rooms'],roomsSub:['আপনার প্রয়োজন অনুযায়ী রুম বেছে নিন','Choose a room that suits your needs'],standardDesc:['আরামদায়ক থাকার ব্যবস্থা','A comfortable stay'],deluxeDesc:['আরও বেশি স্বাচ্ছন্দ্য','Extra comfort'],premiumDesc:['প্রিমিয়াম অভিজ্ঞতা','A premium experience'],familyDesc:['পরিবারের জন্য উপযোগী','Suitable for families'],priceNote:['রুমের ভাড়া জানতে সরাসরি যোগাযোগ করুন।','Please contact us for room rates.'],bookingTitle:['অনলাইন বুকিং','Online Booking'],bookingSub:['তথ্য পূরণ করে WhatsApp-এ বুকিং অনুরোধ পাঠান','Fill in the details and send your booking request via WhatsApp'],nameLabel:['আপনার নাম *','Your Name *'],phoneLabel:['মোবাইল নম্বর *','Mobile Number *'],inLabel:['চেক-ইন তারিখ *','Check-in Date *'],outLabel:['চেক-আউট তারিখ *','Check-out Date *'],roomLabel:['রুমের ধরন','Room Type'],countLabel:['রুম সংখ্যা','Number of Rooms'],guestLabel:['অতিথি সংখ্যা','Number of Guests'],payLabel:['পেমেন্ট পদ্ধতি','Payment Method'],requestLabel:['অতিরিক্ত অনুরোধ','Special Requests'],submitBtn:['WhatsApp-এ বুকিং পাঠান','Send Booking via WhatsApp'],contactTitle:['যোগাযোগ','Contact']};
-for(const [id,v] of Object.entries(t))document.getElementById(id).textContent=v[english?1:0];}
-document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();const ci=document.getElementById('checkin').value,co=document.getElementById('checkout').value;if(co<=ci){alert('Check-out date must be after check-in date.');return;}
-const msg=`MOTEL CHISTY Booking Request%0AName: ${encodeURIComponent(document.getElementById('name').value)}%0APhone: ${encodeURIComponent(document.getElementById('phone').value)}%0ACheck-in: ${ci}%0ACheck-out: ${co}%0ARoom Type: ${encodeURIComponent(document.getElementById('room').value)}%0ARoom Number: ${encodeURIComponent(document.getElementById('roomNo').value)}%0ARooms: ${document.getElementById('count').value}%0AGuests: ${document.getElementById('guests').value}%0APayment: ${encodeURIComponent(document.getElementById('payment').value)}%0ARequest: ${encodeURIComponent(document.getElementById('requests').value)}`;
-window.open('https://wa.me/8801720544445?text='+msg,'_blank');});
-</script></body></html>
+  <!-- Sync Modal -->
+  <div class="modal-backdrop" id="syncModal" onclick="if(event.target===this) closeSyncModal()">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px; color:var(--gold);">Google Sheets Sync</h3>
+      <p style="margin:0 0 8px; font-size:12px; color:var(--muted);">Apps Script Web App URL দিয়ে Rooms ও Salary সিঙ্ক করুন।</p>
+      <label>Web App URL <input id="sheetUrl" placeholder="https://script.google.com/macros/s/.../exec" /></label>
+      <div class="modal-actions">
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" onclick="pushSheet()">Push</button>
+          <button type="button" class="btn ghost" onclick="pullSheet()">Pull</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn ghost" onclick="closeSyncModal()">Close</button>
+          <button type="button" class="btn" onclick="saveSheetUrl()">Save URL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved</div>
+  <div id="billArea"></div>
+
+  <script>
+    const DB_KEY = 'motel_chisty_royal_all_v1';
+    const URL_KEY = 'motel_chisty_royal_sheet_url';
+    const EMAIL = 'motelshistynaogaon@gmail.com';
+    const ROOM_NUMS = [201,202,203,204,205,206,207,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315];
+    const CFG = {
+      201:{type:'AC Double',rate:2200},202:{type:'AC Single',rate:1600},203:{type:'AC Single',rate:1600},
+      204:{type:'AC Double',rate:2200},205:{type:'Non-AC Double',rate:1300},206:{type:'Non-AC Single',rate:900},
+      207:{type:'Mini-Single',rate:750},301:{type:'AC Double',rate:2200},302:{type:'AC Double',rate:2200},
+      303:{type:'AC Single',rate:1600},304:{type:'AC Single',rate:1600},305:{type:'Non-AC Double',rate:1300},
+      306:{type:'Non-AC Double',rate:1300},307:{type:'Non-AC Single',rate:900},308:{type:'Non-AC Single',rate:900},
+      309:{type:'AC Double',rate:2200},310:{type:'AC Single',rate:1600},311:{type:'Non-AC Double',rate:1300},
+      312:{type:'Non-AC Single',rate:900},313:{type:'AC Double',rate:2200},314:{type:'Non-AC Single',rate:900},
+      315:{type:'Mini-Single',rate:750}
+    };
+    const SEED_STAFF = [
+      { name:'Manager', role:'Front Desk', basic:18000, bonus:1500, ded:0, comment:'', status:'Pending' },
+      { name:'Receptionist 1', role:'Day Shift', basic:12000, bonus:800, ded:1000, comment:'Cash advance', status:'Paid' },
+      { name:'Housekeeping 1', role:'Room Care', basic:9500, bonus:500, ded:500, comment:'bKash sent', status:'Pending' }
+    ];
+
+    function makeRooms() {
+      return ROOM_NUMS.map(no => ({
+        no, floor: Math.floor(no/100), type: CFG[no]?.type || 'Non-AC Single',
+        rate: CFG[no]?.rate || 1000, status: 'available', guest:'', phone:'', nid:'', advance:0
+      }));
+    }
+    function loadDB() {
+      try {
+        const d = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
+        return {
+          rooms: Array.isArray(d?.rooms) && d.rooms.length === 22 ? d.rooms : makeRooms(),
+          staff: Array.isArray(d?.staff) ? d.staff : SEED_STAFF.map(x => ({ ...x }))
+        };
+      } catch (_) {
+        return { rooms: makeRooms(), staff: SEED_STAFF.map(x => ({ ...x })) };
+      }
+    }
+
+    let db = loadDB(), activeTab = 'rooms', filterStatus = 'all';
+
+    function toastMsg(m) {
+      toast.textContent = m; toast.style.display = 'block';
+      clearTimeout(window._tm); window._tm = setTimeout(() => { toast.style.display = 'none'; }, 2000);
+    }
+    function saveDB() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (_) {} }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function switchTab(t) {
+      activeTab = t;
+      tabRoomsBtn.classList.toggle('active', t === 'rooms');
+      tabSalaryBtn.classList.toggle('active', t === 'salary');
+      roomsSection.classList.toggle('hidden', t !== 'rooms');
+      salarySection.classList.toggle('hidden', t !== 'salary');
+      render();
+    }
+    function setFilter(f) {
+      filterStatus = f;
+      document.querySelectorAll('#chips .chip').forEach(c => c.classList.toggle('active', c.dataset.f === f));
+      render();
+    }
+
+    function renderKPIs() {
+      const r = db.rooms;
+      const avail = r.filter(x => x.status === 'available').length;
+      const occ = r.filter(x => x.status === 'occupied').length;
+      const book = r.filter(x => x.status === 'booked').length;
+      const rev = r.reduce((s, x) => s + (Number(x.advance) || 0), 0);
+      const netSalary = db.staff.reduce((s, x) => s + Math.max(0, (x.basic||0)+(x.bonus||0)-(x.ded||0)), 0);
+      kpiRow.innerHTML = `
+        <div class="kpi"><span>Total Rooms</span><strong>22</strong></div>
+        <div class="kpi"><span>Available</span><strong style="color:var(--green)">${avail}</strong></div>
+        <div class="kpi"><span>Occupied / Booked</span><strong style="color:var(--orange)">${occ} / ${book}</strong></div>
+        <div class="kpi"><span>Room Advance</span><strong style="color:var(--gold)">৳${rev.toLocaleString()}</strong></div>
+        <div class="kpi"><span>Net Salary</span><strong>৳${netSalary.toLocaleString()}</strong></div>
+      `;
+    }
+
+    function render() {
+      renderKPIs();
+      const q = searchInput.value.trim().toLowerCase();
+      const fl = floorFilter.value;
+      const list = db.rooms.filter(x =>
+        (filterStatus === 'all' || x.status === filterStatus) &&
+        (fl === 'all' || String(x.floor) === fl) &&
+        (!q || String(x.no).includes(q) || (x.guest||'').toLowerCase().includes(q) || x.type.toLowerCase().includes(q))
+      );
+      roomsGrid.innerHTML = list.map(x => `
+        <div class="room ${x.status}" onclick="openRoomModal(${x.no})">
+          <div class="room-top"><span class="room-no">${x.no}</span><span class="tag">${x.status}</span></div>
+          <div class="guest">${esc(x.guest || 'Available')}</div>
+          <div class="sub">${esc(x.type)} · ৳${x.rate}</div>
+          <div class="foot">
+            <span class="sub">${x.advance ? 'Adv ৳'+x.advance : 'Floor '+x.floor}</span>
+            <button type="button" class="edit-btn" onclick="event.stopPropagation(); openRoomModal(${x.no})">Edit</button>
+          </div>
+        </div>
+      `).join('');
+
+      salaryGrid.innerHTML = db.staff.map((s, i) => {
+        const net = Math.max(0, (s.basic||0)+(s.bonus||0)-(s.ded||0));
+        return `
+          <div class="s-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>#${i+1} · ${esc(s.name)}</strong>
+              <button class="btn danger" style="padding:4px 9px;font-size:11.5px;" onclick="delStaff(${i})">Del</button>
+            </div>
+            <div class="grid-2">
+              <label>Name <input value="${esc(s.name)}" oninput="updStaff(${i},'name',this.value)" /></label>
+              <label>Role <input value="${esc(s.role)}" oninput="updStaff(${i},'role',this.value)" /></label>
+            </div>
+            <div class="grid-2">
+              <label>Basic <input type="number" min="0" value="${s.basic}" oninput="updStaff(${i},'basic',this.value)" /></label>
+              <label>Bonus/OT <input type="number" min="0" value="${s.bonus}" oninput="updStaff(${i},'bonus',this.value)" /></label>
+            </div>
+            <div class="grid-2">
+              <label>Advance <input type="number" min="0" value="${s.ded}" oninput="updStaff(${i},'ded',this.value)" /></label>
+              <label>Status
+                <select onchange="updStaff(${i},'status',this.value)">
+                  <option value="Pending" ${s.status==='Pending'?'selected':''}>Pending</option>
+                  <option value="Paid" ${s.status==='Paid'?'selected':''}>Paid</option>
+                </select>
+              </label>
+            </div>
+            <label>Advance Comment <input placeholder="তারিখ / কারণ" value="${esc(s.comment)}" oninput="updStaff(${i},'comment',this.value)" /></label>
+            <div class="net-line"><span>Net Payable</span><strong style="color:var(--green)">৳${net.toLocaleString()}</strong></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function fillRoomModal(no) {
+      const r = db.rooms.find(x => x.no === Number(no)) || db.rooms[0];
+      mRoom.value = String(r.no); mStatus.value = r.status; mType.value = r.type;
+      mRate.value = r.rate; mGuest.value = r.guest || ''; mPhone.value = r.phone || '';
+      mNid.value = r.nid || ''; mAdvance.value = r.advance || 0;
+      modalTitle.textContent = `Room ${r.no} — Edit / Front Desk`;
+    }
+    function openRoomModal(no) {
+      mRoom.innerHTML = db.rooms.map(x => `<option value="${x.no}">Room ${x.no}</option>`).join('');
+      fillRoomModal(no ?? db.rooms[0].no);
+      roomModal.classList.add('open');
+    }
+    function closeRoomModal() { roomModal.classList.remove('open'); }
+    function saveRoom(e) {
+      e.preventDefault();
+      const idx = db.rooms.findIndex(x => x.no === Number(mRoom.value));
+      if (idx === -1) return;
+      const st = mStatus.value, isAvail = st === 'available';
+      db.rooms[idx] = {
+        ...db.rooms[idx], status: st, type: mType.value, rate: Number(mRate.value)||0,
+        guest: isAvail ? '' : mGuest.value.trim(), phone: isAvail ? '' : mPhone.value.trim(),
+        nid: isAvail ? '' : mNid.value.trim(), advance: isAvail ? 0 : (Number(mAdvance.value)||0)
+      };
+      saveDB(); closeRoomModal(); render(); toastMsg(`Room ${db.rooms[idx].no} saved`);
+    }
+    function checkoutRoom() {
+      const idx = db.rooms.findIndex(x => x.no === Number(mRoom.value));
+      if (idx === -1) return;
+      db.rooms[idx] = { ...db.rooms[idx], status:'available', guest:'', phone:'', nid:'', advance:0 };
+      saveDB(); closeRoomModal(); render(); toastMsg(`Room ${db.rooms[idx].no} checked out`);
+    }
+
+    function addStaff() { db.staff.push({ name:'New Staff', role:'Support', basic:9000, bonus:0, ded:0, comment:'', status:'Pending' }); saveDB(); render(); }
+    function delStaff(i) { db.staff.splice(i, 1); saveDB(); render(); }
+    function updStaff(i, k, v) {
+      if (['basic','bonus','ded'].includes(k)) v = Number(v)||0;
+      db.staff[i][k] = v; saveDB(); renderKPIs();
+    }
+
+    function resetActive() {
+      if (activeTab === 'rooms') {
+        if (!confirm('২২টি রুম রিসেট করবেন?')) return;
+        db.rooms = makeRooms();
+      } else {
+        if (!confirm('Salary sheet রিসেট করবেন?')) return;
+        db.staff = SEED_STAFF.map(x => ({ ...x }));
+      }
+      saveDB(); render(); toastMsg('Reset complete');
+    }
+
+    function backupJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ hotel:'MOTEL CHISTY', email:EMAIL, ...db }, null, 2)], { type:'application/json' }));
+      a.download = `motel-chisty-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click(); toastMsg('JSON downloaded');
+    }
+    function restoreJSON(ev) {
+      const f = ev.target.files?.[0]; if (!f) return;
+      const fr = new FileReader();
+      fr.onload = () => {
+        try {
+          const p = JSON.parse(fr.result);
+          if (Array.isArray(p.rooms) && p.rooms.length === 22) db.rooms = p.rooms;
+          if (Array.isArray(p.staff)) db.staff = p.staff;
+          saveDB(); render(); toastMsg('JSON restored');
+        } catch (e) { alert('Invalid JSON'); }
+        ev.target.value = '';
+      };
+      fr.readAsText(f);
+    }
+
+    function openSyncModal() { sheetUrl.value = localStorage.getItem(URL_KEY) || ''; syncModal.classList.add('open'); }
+    function closeSyncModal() { syncModal.classList.remove('open'); }
+    function saveSheetUrl() { localStorage.setItem(URL_KEY, sheetUrl.value.trim()); toastMsg('URL saved'); }
+    async function pushSheet() {
+      const url = sheetUrl.value.trim() || localStorage.getItem(URL_KEY) || '';
+      if (!url) return alert('আগে Web App URL দিন।');
+      localStorage.setItem(URL_KEY, url); syncBadge.textContent = 'Pushing...';
+      try {
+        await fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(db) });
+        syncBadge.textContent = 'Pushed'; toastMsg('Sent to Google Sheet');
+      } catch (e) { syncBadge.textContent = 'Error'; alert(e.message); }
+    }
+    async function pullSheet() {
+      const url = sheetUrl.value.trim() || localStorage.getItem(URL_KEY) || '';
+      if (!url) return alert('আগে Web App URL দিন।');
+      localStorage.setItem(URL_KEY, url); syncBadge.textContent = 'Pulling...';
+      try {
+        const d = await (await fetch(url)).json();
+        if (Array.isArray(d.rooms) && d.rooms.length === 22) db.rooms = d.rooms;
+        if (Array.isArray(d.staff)) db.staff = d.staff;
+        saveDB(); render(); syncBadge.textContent = 'Synced'; toastMsg('Pulled from Sheet');
+      } catch (e) { syncBadge.textContent = 'Error'; alert(e.message); }
+    }
+
+    function printBill() {
+      const rate = Number(mRate.value)||0, adv = Number(mAdvance.value)||0;
+      billArea.innerHTML = `<div class="b-box"><h2>MOTEL CHISTY — Naogaon</h2><p>${EMAIL} · ${new Date().toLocaleString()}</p>
+        <div class="b-row"><span>Room</span><strong>${mRoom.value} (${mType.value})</strong></div>
+        <div class="b-row"><span>Guest</span><strong>${mGuest.value||'Walk-in'}</strong></div>
+        <div class="b-row"><span>Rate / Adv / Due</span><strong>৳${rate} / ৳${adv} / ৳${Math.max(0,rate-adv)}</strong></div></div>`;
+      window.print();
+    }
+    function exportCSV() {
+      const rows = activeTab === 'rooms'
+        ? [['Room','Floor','Category','Status','Guest','Phone','NID','Rate','Advance'], ...db.rooms.map(x=>[x.no,x.floor,x.type,x.status,x.guest,x.phone,x.nid,x.rate,x.advance])]
+        : [['Month','Name','Role','Basic','Bonus','Advance','Comment','Net','Status'], ...db.staff.map(x=>[salaryMonth.value,x.name,x.role,x.basic,x.bonus,x.ded,x.comment,Math.max(0,(x.basic||0)+(x.bonus||0)-(x.ded||0)),x.status])];
+      const csv = rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8;' }));
+      a.download = `motel-chisty-${activeTab}-${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    setInterval(() => { clock.textContent = new Date().toLocaleString('en-GB', { hour12:false }); }, 1000);
+    render();
+  </script>
+</body>
+</html>
