@@ -725,6 +725,7 @@
       if (!confirm("Reset all changes back to the uploaded Excel workbook?")) return;
       state = structuredClone(INITIAL_DATA);
       saveState();
+    }
     const SYNC_KEY = "motel_chisty_sync_cfg_v1";
 function getSyncCfg() {
       try { return JSON.parse(localStorage.getItem(SYNC_KEY) || "{}"); } catch { return {}; }
@@ -1559,6 +1560,10 @@ create policy "Allow anon read/write" on public.motel_chisty_state
 
     document.getElementById("filterDate").value = state.selectedDate;
     renderAll();
+    window.openSyncModal = openSyncModal;
+window.closeSyncModal = closeSyncModal;
+window.saveAndPushCloud = saveAndPushCloud;
+window.pullFromCloud = pullFromCloud;
   </script>
 </body>
 </html>
