@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOTEL CHISTY — Live Dashboard &amp; Guest Register</title>
+  <style>
+    :root {
+      --bg:#0b1120; --panel:#162033; --card:#0f172a; --text:#f8fafc;
+      --muted:#94a3b8; --border:#334155; --accent:#eab308; --royal:#0f2942;
+    }
+    * { box-sizing:border-box; font-family:"Segoe UI",Arial,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:16px; }
+    .wrap { max-width:1360px; margin:0 auto; }
+
+    .header {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
+      background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px 20px; margin-bottom:14px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .logo-box {
+      width:54px; height:54px; border-radius:12px; background:#fff; border:2px solid var(--accent);
+      display:flex; align-items:center; justify-content:center; padding:3px; flex-shrink:0;
+    }
+    h1 { margin:0; font-size:20px; }
+    .sub { color:var(--muted); font-size:12.5px; margin-top:3px; }
+    .controls, .tabs { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .tabs { margin-bottom:14px; }
+
+    input, select, button {
+      padding:8px 12px; border-radius:8px; border:1px solid var(--border);
+      background:var(--card); color:var(--text); font-size:13px;
+    }
+    button { cursor:pointer; font-weight:600; }
+    button.primary, .tab.active { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+
+    .pill {
+      padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700;
+      border:1px solid #64748b; color:#cbd5e1; background:#0f172a;
+    }
+    .pill.online { border-color:#22c55e; color:#4ade80; }
+
+    .watch {
+      display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:10px;
+      background:#0f172a; border:1px solid rgba(56,189,248,.45); cursor:pointer; font-size:13px; font-weight:700;
+    }
+    .watch .t { color:#38bdf8; font-variant-numeric:tabular-nums; }
+    .watch .ampm { color:#fbbf24; font-size:11px; }
+
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:14px; }
+    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .kpi .lbl { color:var(--muted); font-size:12px; }
+    .kpi .val { font-size:24px; font-weight:800; margin-top:6px; }
+
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+    .hidden { display:none !important; }
+
+    .rooms-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:10px; }
+    .room-card { background:var(--card); border:2px solid var(--border); border-radius:12px; padding:12px; }
+    .room-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+    .room-no { font-weight:800; font-size:14px; padding:2px 6px; border-radius:6px; }
+    .badge { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; }
+    .STAY .badge { background:#fef3c7; color:#92400e; }
+    .BOOKED .badge { background:#fee2e2; color:#991b1b; }
+    .AVAILABLE .badge { background:#dcfce7; color:#166534; }
+
+    @keyframes blinkBooked {
+      0%,100% { border-color:#ef4444; background:rgba(239,68,68,.26); box-shadow:0 0 0 2px rgba(239,68,68,.75), 0 0 18px rgba(239,68,68,.6); }
+      50% { border-color:#fecaca; background:rgba(127,29,29,.14); box-shadow:0 0 0 0 rgba(239,68,68,.1), 0 0 6px rgba(239,68,68,.25); }
+    }
+    @keyframes blinkStay {
+      0%,100% { border-color:#eab308; background:rgba(234,179,8,.24); box-shadow:0 0 0 2px rgba(234,179,8,.75), 0 0 18px rgba(234,179,8,.6); }
+      50% { border-color:#fef08a; background:rgba(113,63,18,.14); box-shadow:0 0 0 0 rgba(234,179,8,.1), 0 0 6px rgba(234,179,8,.25); }
+    }
+    .room-card.BOOKED { animation:blinkBooked 1.05s ease-in-out infinite; }
+    .room-card.BOOKED .room-no { color:#fecaca; background:rgba(239,68,68,.35); }
+    .room-card.STAY { animation:blinkStay 1.25s ease-in-out infinite; }
+    .room-card.STAY .room-no { color:#fef08a; background:rgba(234,179,8,.32); }
+
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+    label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; white-space:nowrap; }
+    th { background:var(--card); color:var(--muted); }
+
+    .profiles-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+    .profile-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; }
+    .profile-imgs { display:flex; gap:8px; margin-bottom:8px; }
+    .profile-imgs img { width:50%; height:96px; object-fit:cover; border-radius:8px; background:#020617; }
+    .preview-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px; }
+    .preview-row img { width:84px; height:56px; object-fit:cover; border-radius:6px; display:none; }
+
+    .modal-bg { position:fixed; inset:0; background:rgba(2,6,23,.8); display:none; align-items:center; justify-content:center; padding:16px; z-index:99; }
+    .modal-bg.open { display:flex; }
+    .modal { width:100%; max-width:520px; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; }
+
+    .memo-stage { display:flex; justify-content:center; padding:8px 0; }
+    .a4-memo {
+      position:relative; width:210mm; min-height:297mm; background:#fff; color:#0f172a;
+      padding:14mm; border-radius:8px; border:1px solid #cbd5e1; overflow:hidden;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .a4-memo::before {
+      content:"MOTEL CHISTY"; position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%) rotate(-30deg); font-size:64px; font-weight:900;
+      color:rgba(15,41,66,.05); pointer-events:none; white-space:nowrap;
+    }
+    .memo-banner {
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      background:linear-gradient(135deg,#0f2942,#163a5f); color:#fff;
+      padding:14px 16px; border-radius:10px; border-bottom:4px solid var(--accent); margin-bottom:14px;
+    }
+    .memo-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:12.5px; }
+    .memo-table th { background:var(--royal); color:#fff; padding:9px 10px; border:1px solid var(--royal); }
+    .memo-table td { padding:9px 10px; border:1px solid #cbd5e1; color:#0f172a; }
+    .summary-table { width:290px; border-collapse:collapse; font-size:13px; margin-left:auto; }
+    .summary-table td { padding:7px 10px; border:1px solid #cbd5e1; color:#0f172a; }
+    .summary-table tr.due-row td { background:var(--royal); color:#facc15; font-weight:800; }
+    .sigs { display:flex; gap:20px; border-top:2px solid #e2e8f0; padding-top:16px; margin-top:24px; }
+    .sig { flex:1; border-top:1.5px solid #475569; padding-top:26px; text-align:center; font-size:12px; font-weight:700; color:#334155; }
+
+    @media print {
+      @page { size:A4 portrait; margin:8mm; }
+      body { background:#fff !important; padding:0 !important; }
+      .header, .tabs, .kpis, .no-print, .modal-bg { display:none !important; }
+      .panel { border:none !important; background:transparent !important; padding:0 !important; }
+      .room-card { animation:none !important; box-shadow:none !important; }
+      .a4-memo { width:100% !important; min-height:auto !important; box-shadow:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg id="mc-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" style="display:none;">
+    <ellipse cx="100" cy="100" rx="64" ry="44" fill="#0893a8"/>
+    <text x="100" y="122" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="68">MC</text>
+  </svg>
+
+  <div id="syncModal" class="modal-bg">
+    <div class="modal">
+      <h3 style="margin:0 0 8px;">Google Sheets Sync</h3>
+      <label style="margin-bottom:12px;">Apps Script Web App URL <input id="sheetUrlInput" /></label>
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" onclick="closeSyncModal()">Close</button>
+        <button type="button" onclick="pullFromSheet(true)">Pull from Sheet</button>
+        <button type="button" class="primary" onclick="saveSheetAndPush()">Save &amp; Push Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <div class="logo-box" id="headerLogo"></div>
+        <div>
+          <h1>MOTEL CHISTY — Live Dashboard &amp; Guest Register</h1>
+          <div class="sub">Naogaon · GitHub Pages + Google Sheets Sync + LocalStorage</div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="watch" id="watchBox" title="12H / 24H">
+          <span id="wDay">FRI</span><span class="t" id="wTime">04:12:38</span><span class="ampm" id="wAmpm">PM</span>
+        </div>
+        <label style="flex-direction:row;align-items:center;gap:6px;">
+          Date: <input type="date" id="filterDate" onchange="renderAll()" />
+        </label>
+        <button type="button" onclick="setToday()">Today</button>
+        <span id="syncPill" class="pill">Offline Local</span>
+        <button type="button" onclick="openSyncModal()">Sheet Sync</button>
+        <button type="button" onclick="exportCSV()">Export CSV</button>
+        <button type="button" onclick="exportJSON()">Backup JSON</button>
+        <button type="button" onclick="resetData()">Reset</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('dashboard',this)">Live Dashboard</button>
+      <button class="tab" onclick="switchTab('register',this)">Guest Register</button>
+      <button class="tab" onclick="switchTab('bookings',this)">Booking Data</button>
+      <button class="tab" onclick="switchTab('memo',this)">Auto Bill Memo (A4)</button>
+      <button class="tab" onclick="switchTab('profiles',this)">Photo &amp; NID Directory</button>
+    </div>
+
+    <div id="tab-dashboard" class="panel"><div class="rooms-grid" id="roomsGrid"></div></div>
+
+    <div id="tab-register" class="panel hidden">
+      <form id="guestForm" class="form-grid no-print" style="margin-bottom:14px;">
+        <input type="hidden" id="editIdx" value="-1" />
+        <label>Room No <input id="gRoom" required placeholder="207" /></label>
+        <label>Guest Name <input id="gName" required placeholder="Guest Name" /></label>
+        <label>Persons <input id="gMan" type="number" min="1" value="1" /></label>
+        <label>Check-in <input id="gIn" placeholder="01.01.27 04:00 pm" /></label>
+        <label>Days <input id="gDays" type="number" min="0" value="1" /></label>
+        <label>Check-out <input id="gOut" placeholder="Blank if staying" /></label>
+        <label>Rent (৳) <input id="gRent" type="number" min="0" value="1200" /></label>
+        <label>Company <input id="gCompany" placeholder="Self / Company" /></label>
+        <label>Payment (৳) <input id="gPay" type="number" min="0" value="0" /></label>
+        <label>Advance (৳) <input id="gAdv" type="number" min="0" value="0" /></label>
+        <label>Mobile <input id="gMobile" oninput="lookupByMobile(this.value)" placeholder="01XXXXXXXXX" /></label>
+        <label>NID No <input id="gNidNo" placeholder="NID / Passport" /></label>
+        <label>Photo <input id="gPhotoFile" type="file" accept="image/*" onchange="handleImg(this,'photo')" /></label>
+        <label>NID Image <input id="gNidFile" type="file" accept="image/*" onchange="handleImg(this,'nid')" /></label>
+        <div class="preview-row" style="grid-column:1/-1;">
+          <img id="prevPhoto" alt="Photo" /><img id="prevNid" alt="NID" />
+          <span id="imgStatus" style="font-size:12px;color:var(--muted);flex:1;">No photo/NID attached.</span>
+          <button type="button" onclick="clearImgs()">Clear Media</button>
+        </div>
+        <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="primary" type="submit">Save Guest</button>
+          <button type="button" onclick="clearGuestForm()">Clear</button>
+          <button type="button" onclick="window.print()">Print Sheet</button>
+        </div>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>SL</th><th>Room</th><th>Guest</th><th>Mobile</th><th>NID</th><th>Man</th><th>Check-in</th><th>Days</th><th>Check-out</th><th>Rent</th><th>Company</th><th>Payment</th><th>Advance</th><th>Due</th><th class="no-print">Action</th></tr></thead>
+          <tbody id="guestTbody"></tbody>
+          <tfoot id="guestTfoot" style="background:#0f172a;font-weight:700;"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-bookings" class="panel hidden">
+      <form id="bookingForm" class="form-grid no-print" style="margin-bottom:14px;">
+        <label>Room No <input id="bRoom" required placeholder="206" /></label>
+        <label>Check-in <input id="bIn" type="date" required /></label>
+        <label>Check-out <input id="bOut" type="date" required /></label>
+        <label>Notes <input id="bNotes" required placeholder="Guest Name" /></label>
+        <div style="grid-column:1/-1;"><button class="primary" type="submit">Add Booking</button></div>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Room</th><th>Check-in</th><th>Check-out</th><th>Notes</th><th class="no-print">Action</th></tr></thead><tbody id="bookingTbody"></tbody></table></div>
+    </div>
+
+    <div id="tab-memo" class="panel hidden">
+      <div class="controls no-print" style="margin-bottom:12px;justify-content:space-between;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <label style="flex-direction:row;align-items:center;gap:6px;">Room: <select id="memoRoomSelect" onchange="renderMemo()"></select></label>
+          <label style="flex-direction:row;align-items:center;gap:6px;">Extra: <input id="memoExtra" type="number" min="0" value="0" style="width:95px;" oninput="renderMemo()" /></label>
+          <label style="flex-direction:row;align-items:center;gap:6px;">Discount: <input id="memoDiscount" type="number" min="0" value="0" style="width:95px;" oninput="renderMemo()" /></label>
+        </div>
+        <button class="primary" onclick="window.print()">Print A4 Memo</button>
+      </div>
+      <div class="memo-stage"><div class="a4-memo" id="memoBox"></div></div>
+    </div>
+
+    <div id="tab-profiles" class="panel hidden">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <h3 style="margin:0;">Saved Photo &amp; NID Profiles</h3>
+        <input id="profileSearch" placeholder="Search mobile or name..." oninput="renderProfiles()" />
+      </div>
+      <div class="profiles-grid" id="profilesGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbwxnyECFTSiajiFHLOfwSoBF_fl3PIGed0fZFIK8VusBs3yDGgiXj7ux7A0JWdAxK3WdA/exec";
+    const URL_KEY = "mc_gs_url_v2";
+    const DATA_KEY = "mc_state_v2";
+    const PROF_KEY = "mc_profiles_v2";
+
+    const todayISO = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    };
+
+    const INITIAL_STATE = {
+      selectedDate: todayISO(),
+      rooms: [201,202,203,204,205,206,207,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315].map(n => ({ roomNo: String(n) })),
+      bookings: [{ roomNo:"206", checkIn: todayISO(), checkOut: "2099-12-31", notes:"Obaidur Rahman" }],
+      guests: [
+        { sl:1, roomNo:"202", guestName:"Rabindronath Poddar", mobile:"01959923443", nidNo:"", man:1, checkIn:"01.01.27 10:20 AM", days:1, checkOut:"", rent:1200, company:"Aristopharma", payment:0, advance:0 },
+        { sl:2, roomNo:"302", guestName:"Md HUmayon Kabir", mobile:"01716083494", nidNo:"", man:1, checkIn:"29.12.26 05:42PM", days:1, checkOut:"", rent:1500, company:"Police", payment:0, advance:0 },
+        { sl:3, roomNo:"204", guestName:"Md Montasir Al Nahid", mobile:"01795354627", nidNo:"", man:1, checkIn:"31.12.26", days:2, checkOut:"", rent:1200, company:"National Agreecare Ltd", payment:0, advance:1200 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(DATA_KEY) || "null") || structuredClone(INITIAL_STATE);
+    let profiles = JSON.parse(localStorage.getItem(PROF_KEY) || "{}");
+    let draftPhoto = "", draftNid = "";
+
+    const logoSvg = () => document.getElementById("mc-logo").outerHTML.replace(' style="display:none;"', "");
+    document.getElementById("headerLogo").innerHTML = logoSvg();
+
+    const getUrl = () => (localStorage.getItem(URL_KEY) || DEFAULT_SHEET_URL).trim();
+    const setPill = (t, ok) => { const el = document.getElementById("syncPill"); el.textContent = t; el.classList.toggle("online", !!ok); };
+    const openSyncModal = () => { document.getElementById("sheetUrlInput").value = getUrl(); document.getElementById("syncModal").classList.add("open"); };
+    const closeSyncModal = () => document.getElementById("syncModal").classList.remove("open");
+
+    function saveState() {
+      localStorage.setItem(DATA_KEY, JSON.stringify(state));
+      pushToSheet(false);
+    }
+    async function saveSheetAndPush() {
+      localStorage.setItem(URL_KEY, document.getElementById("sheetUrlInput").value.trim());
+      await pushToSheet(true);
+      closeSyncModal();
+    }
+    async function pushToSheet(showMsg) {
+      const url = getUrl(); if (!url) return;
+      try {
+        setPill("Syncing...", false);
+        await fetch(url, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify({ ...state, guestProfiles: profiles }) });
+        setPill("Sheet Synced", true);
+        if (showMsg) alert("Google Sheet-এ পাঠানো হয়েছে!");
+      } catch (e) { setPill("Sync Error", false); if (showMsg) alert(e.message); }
+    }
+    async function pullFromSheet(showMsg) {
+      const url = getUrl(); if (!url) return;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && Array.isArray(data.rooms) && Array.isArray(data.guests)) {
+          if (data.guestProfiles && typeof data.guestProfiles === "object") {
+            profiles = data.guestProfiles;
+            localStorage.setItem(PROF_KEY, JSON.stringify(profiles));
+          }
+          const { guestProfiles: _, ...clean } = data;
+          state = { ...structuredClone(INITIAL_STATE), ...clean };
+          localStorage.setItem(DATA_KEY, JSON.stringify(state));
+          document.getElementById("filterDate").value = state.selectedDate || todayISO();
+          renderAll();
+          setPill("Sheet Synced", true);
+          if (showMsg) alert("Google Sheet থেকে আপডেট এসেছে!");
+        }
+      } catch (e) { if (showMsg) alert("Pull failed: " + e.message); }
+    }
+
+    function setToday() { state.selectedDate = todayISO(); document.getElementById("filterDate").value = state.selectedDate; saveState(); renderAll(); }
+    function resetData() { if (!confirm("Reset?")) return; state = structuredClone(INITIAL_STATE); saveState(); renderAll(); }
+    function switchTab(name, btn) {
+      ["dashboard","register","bookings","memo","profiles"].forEach(t => document.getElementById("tab-"+t).classList.toggle("hidden", t !== name));
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (name === "memo") renderMemo();
+      if (name === "profiles") renderProfiles();
+    }
+
+    function normPhone(p) { return String(p || "").replace(/[^0-9]/g, ""); }
+    function handleImg(input, kind) {
+      const f = input.files && input.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = kind === "nid" ? 900 : 480;
+          const sc = Math.min(1, maxW / img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          const out = c.toDataURL("image/jpeg", 0.72);
+          if (kind === "photo") { draftPhoto = out; const el = document.getElementById("prevPhoto"); el.src = out; el.style.display = "block"; }
+          else { draftNid = out; const el = document.getElementById("prevNid"); el.src = out; el.style.display = "block"; }
+          document.getElementById("imgStatus").textContent = "Media attached.";
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+    function clearImgs() {
+      draftPhoto = ""; draftNid = "";
+      document.getElementById("gPhotoFile").value = ""; document.getElementById("gNidFile").value = "";
+      document.getElementById("prevPhoto").style.display = "none"; document.getElementById("prevNid").style.display = "none";
+      document.getElementById("imgStatus").textContent = "No photo/NID attached.";
+    }
+    function lookupByMobile(v) {
+      const p = profiles[normPhone(v)]; if (!p) return;
+      if (!gName.value.trim() && p.guestName) gName.value = p.guestName;
+      if (p.nidNo) gNidNo.value = p.nidNo;
+    }
+
+    function roomStatus(roomNo, d) {
+      const stay = state.guests.find(g => String(g.roomNo) === String(roomNo) && !String(g.checkOut || "").trim());
+      if (stay) return { status:"STAY", label: stay.guestName };
+      const bk = state.bookings.find(b => String(b.roomNo) === String(roomNo) && b.checkIn <= d && b.checkOut > d);
+      if (bk) return { status:"BOOKED", label: bk.notes };
+      return { status:"AVAILABLE", label:"Available" };
+    }
+
+    function renderAll() {
+      const d = document.getElementById("filterDate").value || todayISO();
+      const list = state.rooms.map(r => ({ ...r, ...roomStatus(r.roomNo, d) }));
+      const stay = list.filter(x => x.status === "STAY").length;
+      const booked = list.filter(x => x.status === "BOOKED").length;
+      const avail = list.filter(x => x.status === "AVAILABLE").length;
+      const due = state.guests.reduce((s, g) => s + ((+g.rent||0)*(+g.days||0) - (+g.payment||0) - (+g.advance||0)), 0);
+
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi"><div class="lbl">Total Rooms</div><div class="val" style="color:#93c5fd">${list.length}</div></div>
+        <div class="kpi"><div class="lbl">Stay (Active)</div><div class="val" style="color:#facc15">${stay}</div></div>
+        <div class="kpi"><div class="lbl">Booked</div><div class="val" style="color:#f87171">${booked}</div></div>
+        <div class="kpi"><div class="lbl">Available</div><div class="val" style="color:#4ade80">${avail}</div></div>
+        <div class="kpi"><div class="lbl">Total Due (৳)</div><div class="val" style="color:#fdba74">৳${due.toLocaleString()}</div></div>`;
+
+      document.getElementById("roomsGrid").innerHTML = list.map(x => `
+        <div class="room-card ${x.status}">
+          <div class="room-top"><span class="room-no">Room ${x.roomNo}</span><span class="badge">${x.status}</span></div>
+          <div style="font-size:12px;">${x.label}</div>
+        </div>`).join("");
+
+      let sMan=0, sDays=0, sRent=0, sPay=0, sAdv=0, sDue=0;
+      document.getElementById("guestTbody").innerHTML = state.guests.map((g,i) => {
+        const man=+g.man||0, days=+g.days||0, rent=+g.rent||0, pay=+g.payment||0, adv=+g.advance||0;
+        const gDue = rent*days - pay - adv;
+        sMan+=man; sDays+=days; sRent+=rent; sPay+=pay; sAdv+=adv; sDue+=gDue;
+        return `<tr><td>${i+1}</td><td>${g.roomNo}</td><td>${g.guestName}</td><td>${g.mobile||"-"}</td><td>${g.nidNo||"-"}</td><td>${man}</td><td>${g.checkIn||""}</td><td>${days}</td><td>${g.checkOut||"Active"}</td><td>৳${rent}</td><td>${g.company||""}</td><td>৳${pay}</td><td>৳${adv}</td><td><strong>৳${gDue}</strong></td><td class="no-print"><button onclick="editGuest(${i})">Edit</button> <button onclick="delGuest(${i})">Del</button></td></tr>`;
+      }).join("");
+      document.getElementById("guestTfoot").innerHTML = `<tr><td colspan="5">TOTAL (${state.guests.length})</td><td>${sMan}</td><td></td><td>${sDays}</td><td></td><td>৳${sRent.toLocaleString()}</td><td></td><td>৳${sPay.toLocaleString()}</td><td>৳${sAdv.toLocaleString()}</td><td>৳${sDue.toLocaleString()}</td><td></td></tr>`;
+
+      document.getElementById("bookingTbody").innerHTML = state.bookings.map((b,i) => `<tr><td>${b.roomNo}</td><td>${b.checkIn}</td><td>${b.checkOut}</td><td>${b.notes}</td><td class="no-print"><button onclick="delBooking(${i})">Del</button></td></tr>`).join("");
+
+      const rooms = [...new Set(state.guests.map(g => String(g.roomNo)))];
+      document.getElementById("memoRoomSelect").innerHTML = rooms.map(r => `<option value="${r}">Room ${r}</option>`).join("");
+      renderMemo();
+    }
+
+    document.getElementById("guestForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const idx = +editIdx.value;
+      const item = {
+        sl: idx >= 0 ? state.guests[idx].sl : state.guests.length + 1,
+        roomNo: gRoom.value.trim(), guestName: gName.value.trim(), man: +gMan.value || 1,
+        checkIn: gIn.value.trim(), days: +gDays.value || 1, checkOut: gOut.value.trim(),
+        rent: +gRent.value || 0, company: gCompany.value.trim(), payment: +gPay.value || 0,
+        advance: +gAdv.value || 0, mobile: gMobile.value.trim(), nidNo: gNidNo.value.trim()
+      };
+      const k = normPhone(item.mobile);
+      if (k) {
+        profiles[k] = { mobile:item.mobile, guestName:item.guestName, nidNo:item.nidNo, photo:draftPhoto||profiles[k]?.photo||"", nidImage:draftNid||profiles[k]?.nidImage||"" };
+        localStorage.setItem(PROF_KEY, JSON.stringify(profiles));
+      }
+      if (idx >= 0) state.guests[idx] = item; else state.guests.push(item);
+      saveState(); clearGuestForm(); clearImgs(); renderAll();
+    });
+
+    function editGuest(i) {
+      const g = state.guests[i]; editIdx.value = i;
+      gRoom.value=g.roomNo; gName.value=g.guestName; gMan.value=g.man||1; gIn.value=g.checkIn||"";
+      gDays.value=g.days||1; gOut.value=g.checkOut||""; gRent.value=g.rent||0; gCompany.value=g.company||"";
+      gPay.value=g.payment||0; gAdv.value=g.advance||0; gMobile.value=g.mobile||""; gNidNo.value=g.nidNo||"";
+      switchTab("register", document.querySelectorAll(".tab")[1]);
+    }
+    function delGuest(i) { if (!confirm("Delete?")) return; state.guests.splice(i,1); saveState(); renderAll(); }
+    function clearGuestForm() { guestForm.reset(); editIdx.value = -1; }
+
+    document.getElementById("bookingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      state.bookings.push({ roomNo:bRoom.value.trim(), checkIn:bIn.value, checkOut:bOut.value, notes:bNotes.value.trim() });
+      saveState(); e.target.reset(); renderAll();
+    });
+    function delBooking(i) { state.bookings.splice(i,1); saveState(); renderAll(); }
+
+    function renderMemo() {
+      const rn = memoRoomSelect.value;
+      const g = state.guests.find(x => String(x.roomNo) === String(rn));
+      if (!g) { memoBox.innerHTML = "<div style='padding:24px;'>No guest found.</div>"; return; }
+      const days=+g.days||0, rent=+g.rent||0, roomAmt=days*rent, extra=+memoExtra.value||0, disc=+memoDiscount.value||0;
+      const gross=roomAmt+extra-disc, pay=+g.payment||0, adv=+g.advance||0, due=gross-(pay+adv);
+      memoBox.innerHTML = `
+        <div>
+          <div class="memo-banner">
+            <div style="display:flex;align-items:center;gap:12px;"><div class="logo-box">${logoSvg()}</div><div><h2 style="margin:0;">MOTEL CHISTY</h2><div style="font-size:12px;color:#fde68a;">Naogaon · Official Bill Memo</div></div></div>
+            <div style="text-align:right;font-size:12px;"><strong>${due<=0?"PAID IN FULL":"DUE: ৳"+due.toLocaleString()}</strong><div>Date: ${filterDate.value||todayISO()}</div></div>
+          </div>
+          <p><strong>Guest:</strong> ${g.guestName} | <strong>Room:</strong> ${g.roomNo} | <strong>Company:</strong> ${g.company||"Self"} | <strong>Persons:</strong> ${g.man||1}</p>
+          <p><strong>Check-in:</strong> ${g.checkIn||"-"} | <strong>Check-out:</strong> ${g.checkOut||"Active Stay"}</p>
+          <table class="memo-table">
+            <thead><tr><th>Description</th><th>Days</th><th>Rate</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Room Accommodation (${g.roomNo})</td><td>${days}</td><td>৳${rent.toLocaleString()}</td><td>৳${roomAmt.toLocaleString()}</td></tr>
+              <tr><td>Extra / Discount</td><td>-</td><td>-</td><td>৳${(extra-disc).toLocaleString()}</td></tr>
+            </tbody>
+          </table>
+          <table class="summary-table">
+            <tr><td>Gross</td><td style="text-align:right;">৳${gross.toLocaleString()}</td></tr>
+            <tr><td>Advance + Paid</td><td style="text-align:right;">৳${(adv+pay).toLocaleString()}</td></tr>
+            <tr class="due-row"><td>Net Due</td><td style="text-align:right;">৳${due.toLocaleString()}</td></tr>
+          </table>
+        </div>
+        <div class="sigs"><div class="sig">Guest Signature</div><div class="sig">Cashier</div><div class="sig">Manager</div></div>`;
+    }
+
+    function renderProfiles() {
+      const q = (profileSearch.value || "").toLowerCase().trim();
+      const arr = Object.values(profiles).filter(p => !q || String(p.mobile).includes(q) || String(p.guestName).toLowerCase().includes(q));
+      profilesGrid.innerHTML = arr.length ? arr.map(p => `<div class="profile-card"><div class="profile-imgs"><img src="${p.photo||""}" alt="Photo"/><img src="${p.nidImage||""}" alt="NID"/></div><strong>${p.guestName}</strong><div class="sub">${p.mobile} · ${p.nidNo||"-"}</div></div>`).join("") : '<div class="sub">No saved profiles.</div>';
+    }
+
+    function exportCSV() {
+      const rows = [["SL","Room","Guest","Mobile","NID","Man","Check-in","Days","Check-out","Rent","Company","Payment","Advance","Due"]];
+      state.guests.forEach((g,i) => { const due=((+g.rent||0)*(+g.days||0))-(+g.payment||0)-(+g.advance||0); rows.push([i+1,g.roomNo,g.guestName,g.mobile||"",g.nidNo||"",g.man,g.checkIn,g.days,g.checkOut,g.rent,g.company,g.payment,g.advance,due]); });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"})); a.download = "Motel_Chisty_Register.csv"; a.click();
+    }
+    function exportJSON() {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({...state,guestProfiles:profiles},null,2)],{type:"application/json"})); a.download = "Motel_Chisty_Backup.json"; a.click();
+    }
+
+    (function(){
+      let h24=false; const days=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+      const tick=()=>{ const n=new Date(),h=n.getHours(); wDay.textContent=days[n.getDay()]; wTime.textContent=h24?`${String(h).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`:`${String(h%12||12).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}:${String(n.getSeconds()).padStart(2,"0")}`; wAmpm.style.display=h24?"none":"inline"; wAmpm.textContent=h>=12?"PM":"AM"; };
+      watchBox.onclick=()=>{h24=!h24;tick();}; tick(); setInterval(tick,1000);
+    })();
+
+    filterDate.value = state.selectedDate || todayISO();
+    renderAll();
+    window.addEventListener("load", () => pullFromSheet(false));
+  </script>
+</body>
+</html>
