@@ -724,7 +724,70 @@
     function resetToExcel() {
       if (!confirm("Reset all changes back to the uploaded Excel workbook?")) return;
       state = structuredClone(INITIAL_DATA);
-      saveState();
+     function doPost(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const payload = JSON.parse(e.postData.contents);
+
+    const stateSheet = ss.getSheetByName("StateData") || ss.insertSheet("StateData");
+    stateSheet.getRange("A1").setValue(JSON.stringify(payload));
+    stateSheet.getRange("B1").setValue("Last Updated: " + new Date().toLocaleString());
+
+    const guestSheet = ss.getSheetByName("Guest Register") || ss.insertSheet("Guest Register");
+    guestSheet.clear();
+    guestSheet.appendRow([
+      "SL", "Room No", "Guest Name", "Mobile", "NID No", "Man",
+      "Check-in", "Days", "Check-out", "Rent", "Company", "Payment", "Advance", "Due"
+    ]);
+    if (Array.isArray(payload.guests)) {
+      payload.guests.forEach((g, i) => {
+        const due = ((Number(g.rent) || 0) * (Number(g.days) || 0)) - (Number(g.payment) || 0) - (Number(g.advance) || 0);
+        guestSheet.appendRow([
+          i + 1, g.roomNo, g.guestName, g.mobile || "", g.nidNo || "",
+          g.man || 1, g.checkIn || "", g.days || 0, g.checkOut || "Active",
+          g.rent || 0, g.company || "", g.payment || 0, g.advance || 0, due
+        ]);
+      });
+    }
+
+    const bookSheet = ss.getSheetByName("Bookings") || ss.insertSheet("Bookings");
+    bookSheet.clear();
+    bookSheet.appendRow(["Room No", "Check-in", "Check-out", "Notes / Guest"]);
+    if (Array.isArray(payload.bookings)) {
+      payload.bookings.forEach(b => {
+        bookSheet.appendRow([b.roomNo, b.checkIn, b.checkOut, b.notes || ""]);
+      });
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName("StateData") || ss.insertSheet("StateData");
+    const data = sheet.getRange("A1").getValue();
+    if (!data) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "empty" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    return ContentService
+      .createTextOutput(String(data))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
     const SYNC_KEY = "motel_chisty_sync_cfg_v1";
 function getSyncCfg() {
       try { return JSON.parse(localStorage.getItem(SYNC_KEY) || "{}"); } catch { return {}; }
