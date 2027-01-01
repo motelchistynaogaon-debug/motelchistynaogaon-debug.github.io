@@ -107,8 +107,7 @@
       display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px;
     }
     .room-card {
-      background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 12px;
-      transition: transform 0.2s ease;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
     }
     .room-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .room-no-text { font-weight: 800; font-size: 14px; padding: 2px 6px; border-radius: 6px; }
@@ -116,46 +115,6 @@
     .STAY { background: #fef3c7; color: #92400e; }
     .BOOKED { background: #fee2e2; color: #991b1b; }
     .AVAILABLE { background: #dcfce7; color: #166534; }
-
-    /* Blinking BOOKED (Red) & STAY (Yellow) */
-    @keyframes mcBlinkBooked {
-      0%, 100% {
-        border-color: #ef4444;
-        background-color: rgba(239, 68, 68, 0.24);
-        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85), inset 0 0 12px rgba(239, 68, 68, 0.25);
-      }
-      50% {
-        border-color: #fecaca;
-        background-color: rgba(127, 29, 29, 0.14);
-        box-shadow: 0 0 20px 5px rgba(239, 68, 68, 0.35), inset 0 0 4px rgba(239, 68, 68, 0.05);
-      }
-    }
-    @keyframes mcBlinkStay {
-      0%, 100% {
-        border-color: #eab308;
-        background-color: rgba(234, 179, 8, 0.24);
-        box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.85), inset 0 0 12px rgba(234, 179, 8, 0.25);
-      }
-      50% {
-        border-color: #fef08a;
-        background-color: rgba(113, 63, 18, 0.14);
-        box-shadow: 0 0 20px 5px rgba(234, 179, 8, 0.35), inset 0 0 4px rgba(234, 179, 8, 0.05);
-      }
-    }
-    @keyframes mcBadgePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.94); }
-    }
-    .room-card.is-booked {
-      animation: mcBlinkBooked 1.05s ease-in-out infinite !important;
-    }
-    .room-card.is-stay {
-      animation: mcBlinkStay 1.25s ease-in-out infinite !important;
-    }
-    .room-card.is-booked .badge,
-    .room-card.is-stay .badge {
-      animation: mcBadgePulse 1.05s ease-in-out infinite !important;
-    }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
     label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
@@ -177,94 +136,31 @@
       background: rgba(251, 191, 36, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.45);
     }
 
-    /* Stylish A4 Bill Memo */
-    .memo-stage { display: flex; justify-content: center; padding: 10px 0 22px; }
+    .memo-stage { display: flex; justify-content: center; padding: 8px 0 16px; }
     .a4-memo {
-      position: relative; overflow: hidden;
-      width: 210mm; min-height: 297mm;
-      background: #ffffff; color: #0f172a;
-      padding: 13mm 14mm; border-radius: 10px;
-      box-shadow: 0 22px 55px rgba(2, 6, 23, 0.55);
-      border: 1px solid #cbd5e1;
-      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; width: 210mm; min-height: 297mm; background: #ffffff; color: #0f172a;
+      padding: 14mm 15mm; border-radius: 4px; box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+      border: 2px solid #cbd5e1; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .a4-memo::before {
-      content: "MOTEL CHISTY";
-      position: absolute; top: 48%; left: 50%;
-      transform: translate(-50%, -50%) rotate(-28deg);
-      font-size: 66px; font-weight: 900; letter-spacing: 8px;
-      color: rgba(15, 41, 66, 0.045);
-      pointer-events: none; white-space: nowrap; z-index: 0;
-    }
-    .memo-content { position: relative; z-index: 1; }
-    .memo-banner {
-      display: flex; justify-content: space-between; align-items: center; gap: 14px;
-      background: linear-gradient(135deg, #0f2942 0%, #163a5f 100%);
-      color: #ffffff; padding: 16px 18px; border-radius: 12px;
-      border-bottom: 4px solid #eab308; margin-bottom: 16px;
-    }
+    .memo-banner { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--royal); padding-bottom: 12px; margin-bottom: 14px; }
     .brand-mark { display: flex; align-items: center; gap: 12px; }
-    .memo-logo-box {
-      width: 60px; height: 60px; border-radius: 12px;
-      border: 2px solid #eab308; background: #ffffff; padding: 3px; flex-shrink: 0;
-    }
+    .memo-logo-box { width: 64px; height: 64px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; padding: 3px; flex-shrink: 0; }
     .memo-logo-box svg { width: 100%; height: 100%; display: block; }
-    .memo-title { margin: 0; font-size: 23px; letter-spacing: 0.6px; color: #ffffff; }
-    .memo-tag { font-size: 11.5px; color: #fde68a; margin-top: 3px; font-weight: 600; }
-    .memo-meta-right { text-align: right; }
-    .invoice-pill {
-      display: inline-block; background: #eab308; color: #0f172a;
-      padding: 4px 11px; border-radius: 999px; font-size: 10.5px;
-      font-weight: 900; letter-spacing: 0.6px;
-    }
-    .memo-status-stamp {
-      margin-top: 6px; display: inline-block; padding: 3px 10px;
-      border-radius: 6px; font-size: 11px; font-weight: 800;
-      border: 1.5px dashed currentColor;
-    }
-    .stamp-due { color: #b91c1c; background: #fef2f2; }
-    .stamp-paid { color: #15803d; background: #f0fdf4; }
-
-    .memo-info-grid {
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-bottom: 16px;
-    }
-    .memo-card {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f2942;
-      border-radius: 10px; padding: 11px 13px; font-size: 12.5px; line-height: 1.65;
-    }
-    .memo-card-title {
-      font-size: 10.5px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.7px; color: #0f2942; margin-bottom: 4px;
-    }
-
-    .memo-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12.5px; }
-    .memo-table th {
-      background: #0f2942; color: #ffffff; padding: 10px 12px;
-      border: 1px solid #0f2942; text-align: left; font-weight: 700;
-    }
-    .memo-table td { padding: 10px 12px; border: 1px solid #cbd5e1; color: #0f172a; background: rgba(255,255,255,0.92); }
+    .memo-title { margin: 0; font-size: 24px; color: var(--royal); }
+    .memo-tag { font-size: 11px; color: #475569; margin-top: 2px; font-weight: 600; }
+    .invoice-pill { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+    .memo-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+    .memo-table th { background: var(--royal); color: #ffffff; padding: 10px 12px; border: 1px solid var(--royal); text-align: left; }
+    .memo-table td { padding: 11px 12px; border: 1px solid #cbd5e1; color: #0f172a; }
     .memo-table th.num, .memo-table td.num { text-align: right; }
-
-    .memo-bottom-grid {
-      display: grid; grid-template-columns: 1fr 290px; gap: 16px; align-items: start;
-    }
-    .memo-note-box {
-      background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
-      padding: 12px 14px; font-size: 11.5px; color: #78350f; line-height: 1.6;
-    }
-    .summary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .summary-table td { padding: 8px 11px; border: 1px solid #cbd5e1; color: #0f172a; }
+    .summary-table { width: 280px; border-collapse: collapse; font-size: 13px; margin-left: auto; }
+    .summary-table td { padding: 7px 10px; border: 1px solid #cbd5e1; color: #0f172a; }
     .summary-table td.lbl { background: #f8fafc; font-weight: 600; }
     .summary-table td.val { text-align: right; font-weight: 700; }
-    .summary-table tr.due-row td { background: #0f2942; color: #facc15; font-weight: 800; font-size: 14px; }
-
-    .memo-footer { position: relative; z-index: 1; border-top: 2px solid #e2e8f0; padding-top: 16px; margin-top: 24px; }
-    .sig-row { display: flex; justify-content: space-between; gap: 22px; }
-    .sig-box {
-      flex: 1; text-align: center; padding-top: 28px;
-      border-top: 1.5px solid #475569; font-size: 11.5px; color: #334155; font-weight: 700;
-    }
-    .memo-thanks { text-align: center; font-size: 11px; color: #64748b; margin-top: 14px; }
+    .summary-table tr.due-row td { background: #0f2942; color: #facc15; font-weight: 800; }
+    .memo-footer { border-top: 2px solid #cbd5e1; padding-top: 16px; margin-top: 24px; }
+    .sig-row { display: flex; justify-content: space-between; gap: 24px; }
+    .sig-box { flex: 1; text-align: center; padding-top: 28px; border-top: 1px solid #64748b; font-size: 12px; color: #334155; font-weight: 600; }
 
     .print-sheet-header { display: none; }
 
@@ -272,23 +168,13 @@
       @page { size: A4 portrait; margin: 10mm; }
       body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; }
       .header, .tabs, .kpis, .controls, .no-print, #mc-header-watch, #mcSyncModal { display: none !important; }
-      .room-card.is-booked, .room-card.is-stay, .room-card.is-booked .badge, .room-card.is-stay .badge {
-        animation: none !important; box-shadow: none !important;
-      }
 
       body:not(.mc-print-register) #tab-dashboard,
       body:not(.mc-print-register) #tab-register,
       body:not(.mc-print-register) #tab-bookings,
       body:not(.mc-print-register) #tab-profiles { display: none !important; }
       body:not(.mc-print-register) #tab-memo { display: block !important; background: transparent !important; border: none !important; padding: 0 !important; }
-      body:not(.mc-print-register) .a4-memo {
-        width: 100% !important; min-height: auto !important;
-        box-shadow: none !important; border-radius: 0 !important; border: 1.5px solid #334155 !important;
-      }
-      body:not(.mc-print-register) .memo-banner,
-      body:not(.mc-print-register) .summary-table tr.due-row td {
-        -webkit-print-color-adjust: exact; print-color-adjust: exact;
-      }
+      body:not(.mc-print-register) .a4-memo { width: 100% !important; min-height: auto !important; box-shadow: none !important; border: 1.5px solid #334155 !important; }
 
       body.mc-print-register #tab-dashboard,
       body.mc-print-register #tab-bookings,
@@ -296,12 +182,16 @@
       body.mc-print-register #tab-profiles,
       body.mc-print-register #guestForm { display: none !important; }
       body.mc-print-register #tab-register {
-        display: block !important; background: #ffffff !important;
-        color: #000000 !important; border: none !important; padding: 0 !important;
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        padding: 0 !important;
       }
       body.mc-print-register .print-sheet-header {
         display: flex; justify-content: space-between; align-items: center;
-        border-bottom: 2px solid #0f2942; padding-bottom: 8px; margin-bottom: 12px; color: #0f172a;
+        border-bottom: 2px solid #0f2942; padding-bottom: 8px; margin-bottom: 12px;
+        color: #0f172a;
       }
       body.mc-print-register table { font-size: 10.5px; }
       body.mc-print-register th, body.mc-print-register td {
@@ -346,7 +236,7 @@
       <div class="controls">
         <div id="mc-header-watch" title="12H / 24H বদলাতে ক্লিক করুন">
           <span id="mc-hw-day">FRI</span>
-          <span id="mc-hw-time">03:18:33</span>
+          <span id="mc-hw-time">02:58:06</span>
           <span id="mc-hw-ampm">PM</span>
         </div>
         <label style="flex-direction:row; align-items:center; gap:6px;">
@@ -676,4 +566,146 @@
       currentDraftPhoto = ""; currentDraftNid = "";
       document.getElementById("gPhotoFile").value = ""; document.getElementById("gNidFile").value = "";
       document.getElementById("gPhotoPreview").style.display = "none"; document.getElementById("gNidPreview").style.display = "none";
-      document
+      document.getElementById("nidMatchBanner").style.display = "none";
+      document.getElementById("gMediaStatus").textContent = "No photo/NID attached yet.";
+    }
+    function lookupGuestByMobile(rawPhone) {
+      const phone = normalizePhone(rawPhone);
+      const banner = document.getElementById("nidMatchBanner");
+      const prof = guestProfiles[phone];
+      if (!prof) { banner.style.display = "none"; return; }
+      if (!document.getElementById("gName").value.trim() && prof.guestName) document.getElementById("gName").value = prof.guestName;
+      if (prof.nidNo) document.getElementById("gNidNo").value = prof.nidNo;
+      banner.style.display = "block";
+      banner.textContent = `Matched Previous Guest: ${prof.guestName || "Guest"} (${prof.mobile})`;
+    }
+
+    function renderAll() {
+      const dateStr = document.getElementById("filterDate").value || getTodayISO();
+      const statuses = state.rooms.map(r => ({ ...r, ...computeRoomStatus(r.roomNo, dateStr) }));
+      const totalRooms = statuses.length;
+      const bookedCount = statuses.filter(s => s.status === "BOOKED").length;
+      const stayCount = statuses.filter(s => s.status === "STAY").length;
+      const availCount = statuses.filter(s => s.status === "AVAILABLE").length;
+      const totalDue = state.guests.reduce((acc, g) => acc + ((Number(g.rent)||0)*(Number(g.days)||0) - (Number(g.payment)||0) - (Number(g.advance)||0)), 0);
+
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi"><div class="lbl">Total Rooms</div><div class="val" style="color:#93c5fd;">${totalRooms}</div></div>
+        <div class="kpi"><div class="lbl">Stay (Active)</div><div class="val" style="color:#fbbf24;">${stayCount}</div></div>
+        <div class="kpi"><div class="lbl">Booked</div><div class="val" style="color:#f87171;">${bookedCount}</div></div>
+        <div class="kpi"><div class="lbl">Available</div><div class="val" style="color:#4ade80;">${availCount}</div></div>
+        <div class="kpi"><div class="lbl">Total Due (৳)</div><div class="val" style="color:#fdba74;">৳${totalDue.toLocaleString()}</div></div>
+      `;
+
+      document.getElementById("roomsGrid").innerHTML = statuses.map(s =>
+        `<div class="room-card"><div class="room-top"><strong class="room-no-text">Room ${s.roomNo}</strong><span class="badge ${s.status}">${s.status}</span></div><div style="font-size:12px;">${s.label}</div></div>`
+      ).join("");
+
+      let sumMan = 0, sumDays = 0, sumRent = 0, sumPay = 0, sumAdv = 0, sumDue = 0;
+      document.getElementById("guestTbody").innerHTML = state.guests.map((g, i) => {
+        const man = Number(g.man)||0, days = Number(g.days)||0, rent = Number(g.rent)||0, pay = Number(g.payment)||0, adv = Number(g.advance)||0;
+        const due = (rent * days) - pay - adv;
+        sumMan += man; sumDays += days; sumRent += rent; sumPay += pay; sumAdv += adv; sumDue += due;
+        return `<tr><td>${i+1}</td><td>${g.roomNo}</td><td>${g.guestName}</td><td>${g.mobile||"-"}</td><td>${g.nidNo||"-"}</td><td>${man}</td><td>${g.checkIn||""}</td><td>${days}</td><td>${g.checkOut||"Active"}</td><td>৳${rent}</td><td>${g.company||""}</td><td>৳${pay}</td><td>৳${adv}</td><td><strong>৳${due}</strong></td><td><button onclick="editGuest(${i})">Edit</button> <button onclick="delGuest(${i})">Del</button></td></tr>`;
+      }).join("");
+
+      document.getElementById("guestTfoot").innerHTML = `<tr><td colspan="5">TOTAL (${state.guests.length} rows)</td><td>${sumMan}</td><td></td><td>${sumDays}</td><td></td><td>৳${sumRent.toLocaleString()}</td><td></td><td>৳${sumPay.toLocaleString()}</td><td>৳${sumAdv.toLocaleString()}</td><td>৳${sumDue.toLocaleString()}</td><td></td></tr>`;
+
+      document.getElementById("bookingTbody").innerHTML = state.bookings.map((b, i) => `<tr><td>${b.roomNo}</td><td>${b.checkIn}</td><td>${b.checkOut}</td><td>${b.notes}</td><td><button onclick="delBooking(${i})">Del</button></td></tr>`).join("");
+
+      const sel = document.getElementById("memoRoomSelect");
+      const guestRooms = [...new Set(state.guests.map(g => String(g.roomNo)))];
+      sel.innerHTML = guestRooms.map(r => `<option value="${r}">Room ${r}</option>`).join("");
+      renderMemo();
+    }
+
+    function renderProfiles() {
+      const q = (document.getElementById("profileSearch")?.value || "").toLowerCase().trim();
+      const list = Object.values(guestProfiles).filter(p => !q || String(p.mobile||"").includes(q) || String(p.guestName||"").toLowerCase().includes(q));
+      document.getElementById("profilesGrid").innerHTML = list.length ? list.map(p => `<div class="profile-card"><div class="profile-imgs"><img src="${p.photo||""}" alt="Photo"/><img src="${p.nidImage||""}" alt="NID"/></div><strong>${p.guestName||"Guest"}</strong><div class="sub">${p.mobile||""} · ${p.nidNo||""}</div></div>`).join("") : '<div class="sub">No profiles saved yet.</div>';
+    }
+
+    document.getElementById("guestForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const idx = Number(document.getElementById("editIdx").value);
+      const item = {
+        sl: idx >= 0 ? state.guests[idx].sl : state.guests.length + 1,
+        roomNo: document.getElementById("gRoom").value.trim(),
+        guestName: document.getElementById("gName").value.trim(),
+        man: Number(document.getElementById("gMan").value || 1),
+        checkIn: document.getElementById("gIn").value.trim(),
+        days: Number(document.getElementById("gDays").value || 1),
+        checkOut: document.getElementById("gOut").value.trim(),
+        rent: Number(document.getElementById("gRent").value || 0),
+        company: document.getElementById("gCompany").value.trim(),
+        payment: Number(document.getElementById("gPay").value || 0),
+        advance: Number(document.getElementById("gAdv").value || 0),
+        mobile: document.getElementById("gMobile").value.trim(),
+        nidNo: document.getElementById("gNidNo").value.trim(),
+        photo: currentDraftPhoto, nidImage: currentDraftNid
+      };
+      const key = normalizePhone(item.mobile);
+      if (key) { guestProfiles[key] = { mobile: item.mobile, guestName: item.guestName, nidNo: item.nidNo, photo: currentDraftPhoto || guestProfiles[key]?.photo || "", nidImage: currentDraftNid || guestProfiles[key]?.nidImage || "" }; saveProfiles(); }
+      if (idx >= 0) state.guests[idx] = item; else state.guests.push(item);
+      saveState();
+      e.target.reset(); document.getElementById("editIdx").value = -1; clearMediaInputs(); renderAll();
+    });
+
+    function editGuest(i) {
+      const g = state.guests[i];
+      document.getElementById("editIdx").value = i;
+      document.getElementById("gRoom").value = g.roomNo; document.getElementById("gName").value = g.guestName;
+      document.getElementById("gMan").value = g.man; document.getElementById("gIn").value = g.checkIn || "";
+      document.getElementById("gDays").value = g.days; document.getElementById("gOut").value = g.checkOut || "";
+      document.getElementById("gRent").value = g.rent; document.getElementById("gCompany").value = g.company || "";
+      document.getElementById("gPay").value = g.payment; document.getElementById("gAdv").value = g.advance;
+      document.getElementById("gMobile").value = g.mobile || ""; document.getElementById("gNidNo").value = g.nidNo || "";
+      switchTab("register", document.querySelectorAll(".tab")[1]);
+    }
+    function delGuest(i) { if (!confirm("Delete guest row?")) return; state.guests.splice(i, 1); saveState(); renderAll(); }
+    function clearGuestForm() { document.getElementById("guestForm").reset(); document.getElementById("editIdx").value = -1; }
+    document.getElementById("bookingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      state.bookings.push({ roomNo: document.getElementById("bRoom").value.trim(), checkIn: document.getElementById("bIn").value, checkOut: document.getElementById("bOut").value, notes: document.getElementById("bNotes").value.trim() });
+      saveState(); e.target.reset(); renderAll();
+    });
+    function delBooking(i) { state.bookings.splice(i, 1); saveState(); renderAll(); }
+
+    function renderMemo() {
+      const rn = document.getElementById("memoRoomSelect").value;
+      const g = state.guests.find(x => String(x.roomNo) === String(rn));
+      if (!g) { document.getElementById("memoBox").innerHTML = "<div>No guest found.</div>"; return; }
+      const days = Number(g.days)||0, rent = Number(g.rent)||0, roomAmt = days * rent;
+      const extra = Number(document.getElementById("memoExtra").value||0), discount = Number(document.getElementById("memoDiscount").value||0);
+      const gross = roomAmt + extra - discount, paid = Number(g.payment)||0, adv = Number(g.advance)||0, due = gross - (paid + adv);
+      document.getElementById("memoBox").innerHTML = `<div><div class="memo-banner"><div class="brand-mark"><div class="memo-logo-box">${getLogoSVG()}</div><div><h2 class="memo-title">MOTEL CHISTY</h2><div class="memo-tag">Naogaon · Official Bill Memo</div></div></div><div><div class="invoice-pill">OFFICIAL BILL MEMO</div></div></div><table class="memo-table"><thead><tr><th>Room</th><th>Guest</th><th>Days</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody><tr><td>${g.roomNo}</td><td>${g.guestName}</td><td>${days}</td><td class="num">৳${rent}</td><td class="num">৳${roomAmt}</td></tr></tbody></table><table class="summary-table"><tr><td class="lbl">Gross</td><td class="val">৳${gross}</td></tr><tr><td class="lbl">Paid+Adv</td><td class="val">৳${paid+adv}</td></tr><tr class="due-row"><td>Due</td><td class="val">৳${due}</td></tr></table></div><div class="memo-footer"><div class="sig-row"><div class="sig-box">Guest</div><div class="sig-box">Cashier</div><div class="sig-box">Manager</div></div></div>`;
+    }
+    function exportGuestsCSV() {
+      const rows = [["SL","Room","Guest","Mobile","NID","Man","Check-in","Days","Check-out","Rent","Company","Payment","Advance","Due"]];
+      state.guests.forEach((g, i) => { const due = ((Number(g.rent)||0)*(Number(g.days)||0))-(Number(g.payment)||0)-(Number(g.advance)||0); rows.push([i+1,g.roomNo,g.guestName,g.mobile||"",g.nidNo||"",g.man,g.checkIn,g.days,g.checkOut,g.rent,g.company,g.payment,g.advance,due]); });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"})); a.download = "Motel_Chisty_Guest_Register.csv"; a.click();
+    }
+    function exportJSON() {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...state, guestProfiles }, null, 2)],{type:"application/json"})); a.download = "Motel_Chisty_Backup.json"; a.click();
+    }
+
+    (function () {
+      let is24h = false;
+      const days = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+      function tick() {
+        const now = new Date(), h = now.getHours();
+        document.getElementById("mc-hw-day").textContent = days[now.getDay()];
+        document.getElementById("mc-hw-time").textContent = is24h ? `${String(h).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}` : `${String(h%12||12).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
+        document.getElementById("mc-hw-ampm").style.display = is24h ? "none" : "inline-block";
+        document.getElementById("mc-hw-ampm").textContent = h >= 12 ? "PM" : "AM";
+      }
+      document.getElementById("mc-header-watch").addEventListener("click", () => { is24h = !is24h; tick(); });
+      tick(); setInterval(tick, 1000);
+    })();
+
+    document.getElementById("filterDate").value = getTodayISO();
+    renderAll();
+    window.addEventListener("load", () => { pullFromGoogleSheet(false); });
+  </script>
+</body>
+</html>
